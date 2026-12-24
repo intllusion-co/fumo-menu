@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F26A21">
 <title>FUMO — Menu</title>
+<meta property="og:title" content="FUMO — Menu">
+<meta property="og:description" content="قائمة الطعام · תפריט · Menu">
+<meta property="og:image" content="https://intllusion-co.github.io/fumo-menu/images/classic-burger.jpg">
+<meta property="og:url" content="https://intllusion-co.github.io/fumo-menu/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Rubik:wght@500;600;800;900&display=swap" rel="stylesheet">
@@ -179,7 +184,7 @@
   };
   const extrasHTML = (c) => `<div class="extras">${c.extras.map((x) => `<div><span>${esc(x.name[lang])}</span><span class="dots"></span>${priceHTML(x, x.plus)}</div>`).join("")}</div>`;
   const photoHTML = (it, lazy) => it.img
-    ? `<div class="ph"><img src="images/${it.img}.jpg" alt="${esc(it.name[lang])}"${lazy ? ' loading="lazy"' : ""} width="640" height="640"></div>`
+    ? `<div class="ph"><img src="images/${it.img}.jpg?v=2" alt="${esc(it.name[lang])}" width="640" height="640"></div>`
     : `<div class="ph none">${FLAME}</div>`;
 
   function render() {
