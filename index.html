@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F26A21">
+<title>FUMO — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Rubik:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F26A21;
+    --orange-deep: #D9550F;
+    --cream: #F6F1EA;
+    --paper: #FFFFFF;
+    --ink: #1F1612;
+    --muted: #8A786C;
+    --line: #EADFD3;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Rubik", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="ar"] body { font-family: "Cairo", "Rubik", system-ui, sans-serif; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* ---------- wordmark (placeholder until the real logo arrives) ---------- */
+  .wm { font-family: "Rubik", sans-serif; font-weight: 900; letter-spacing: -0.02em; line-height: 1; display: inline-flex; align-items: center; direction: ltr; }
+  .wm .o { display: inline-grid; place-items: center; width: .8em; height: .8em; border: .15em solid currentColor; border-radius: 50%; margin-inline-start: .03em; }
+  .wm .o svg { width: .42em; height: .42em; fill: currentColor; }
+
+  /* ---------- header ---------- */
+  .top {
+    background: var(--orange);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top) + 18px) 20px 26px;
+  }
+  .top-row { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top .wm { font-size: 44px; }
+  .langs { display: flex; background: rgba(0,0,0,.14); border-radius: 999px; padding: 4px; }
+  .langs button { padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.85); }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--orange-deep); }
+  .top h1 { max-width: 1100px; margin: 14px auto 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+  html[lang="ar"] .top h1, html[lang="he"] .top h1 { letter-spacing: 0; font-size: 17px; }
+
+  /* ---------- category nav ---------- */
+  .cats {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,241,234,.92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .cats-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; }
+  .cats-inner::-webkit-scrollbar { display: none; }
+  .cats a {
+    flex: none; text-decoration: none; color: var(--ink);
+    padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    background: var(--paper); border: 1px solid var(--line);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .cats a.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- sections & cards ---------- */
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; }
+  section { padding-top: 28px; scroll-margin-top: 64px; }
+  section h2 { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; margin: 0 4px 14px; }
+  section h2::after { content: ""; flex: 1; height: 2px; background: var(--line); border-radius: 2px; }
+  section h2 .n { font-size: 13px; font-weight: 700; color: var(--orange-deep); background: #FCE3D3; border-radius: 999px; padding: 2px 9px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+
+  .card {
+    display: flex; flex-direction: column; text-align: start;
+    background: var(--paper); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 1px 0 var(--line), 0 6px 18px -12px rgba(60,30,10,.25);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 1px 0 var(--line), 0 14px 28px -14px rgba(60,30,10,.35); }
+  .card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .card .ph { aspect-ratio: 1; background: #EEE8E2; overflow: hidden; }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .card .meta { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card .name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .price { margin-top: auto; font-weight: 800; color: var(--orange-deep); font-size: 16px; align-self: flex-start; white-space: nowrap; }
+  .price.empty { color: #C9B9AC; }
+  .price .from { font-size: .78em; font-weight: 600; color: var(--muted); }
+
+  .note { margin: -6px 4px 14px; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .extras { background: var(--paper); border-radius: var(--radius); padding: 6px 16px; margin-bottom: 14px; box-shadow: 0 1px 0 var(--line); }
+  .extras div { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; font-weight: 600; font-size: 15px; }
+  .extras div + div { border-top: 1px dashed var(--line); }
+  .extras .dots { flex: 1; }
+  .extras .price { margin: 0; align-self: auto; }
+  @media (min-width: 700px) { .extras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } .extras div + div { border-top: 0; } .extras div { border-bottom: 1px dashed var(--line); } }
+
+  .x-title { font-size: 17px; font-weight: 800; margin: 0 4px 8px; }
+  .ph.none { display: grid; place-items: center; background: #FCE3D3; color: var(--orange); }
+  .ph.none svg { width: 34%; height: 34%; fill: currentColor; opacity: .55; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--ink); color: #F6F1EA; padding: 36px 20px calc(env(safe-area-inset-bottom) + 36px); text-align: center; }
+  footer .wm { font-size: 34px; color: var(--orange); }
+  footer .info { margin-top: 14px; display: grid; gap: 6px; font-size: 15px; opacity: .85; }
+  footer .info a { color: inherit; }
+  .wa { display: inline-block; margin-top: 18px; background: #25D366; color: #fff; text-decoration: none; font-weight: 800; padding: 12px 22px; border-radius: 999px; }
+
+  /* ---------- dish viewer ---------- */
+  dialog {
+    border: 0; padding: 0; background: var(--paper); color: var(--ink);
+    width: min(520px, calc(100vw - 32px)); border-radius: 24px; overflow: hidden;
+    margin: auto;
+  }
+  dialog::backdrop { background: rgba(31,22,18,.6); backdrop-filter: blur(4px); }
+  dialog img, dialog .ph { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  dialog .d-meta { padding: 16px 20px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  dialog .d-name { font-size: 22px; font-weight: 800; }
+  dialog .price { margin: 0; font-size: 20px; align-self: center; }
+  dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+  dialog .ph { overflow: hidden; }
+  dialog .ph img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; }
+  dialog .x:focus:not(:focus-visible) { outline: none; }
+  dialog .x { position: absolute; top: 12px; inset-inline-end: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.92); font-size: 22px; line-height: 38px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <span class="wm" aria-label="FUMO">FUM<span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 1.5c.6 3.9 5.5 6.2 5.5 11.8a6 6 0 0 1-12 0c0-2.6 1.3-4.4 2.6-5.6-.1 2.3.9 3.7 2.3 4 .2-3.7-1.1-6.5 1.6-10.2z"/></svg></span></span>
+    <div class="langs" role="group" aria-label="Language"></div>
+  </div>
+  <h1 id="title"></h1>
+</header>
+<nav class="cats" aria-label="Categories"><div class="cats-inner" id="cats"></div></nav>
+<main id="menu"></main>
+<footer id="foot"></footer>
+
+<dialog id="viewer" aria-labelledby="d-name">
+  <button class="x" id="d-close" aria-label="Close">×</button>
+  <div id="d-ph"></div>
+  <div class="d-meta"><div class="d-name" id="d-name"></div><div class="price" id="d-price"></div></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.FUMO;
+  const LANGS = ["ar", "he", "en"];
+  const params = new URLSearchParams(location.search);
+  let lang = params.get("lang") || localStorage.getItem("fumo-lang") || "ar";
+  if (!LANGS.includes(lang)) lang = "ar";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 1.5c.6 3.9 5.5 6.2 5.5 11.8a6 6 0 0 1-12 0c0-2.6 1.3-4.4 2.6-5.6-.1 2.3.9 3.7 2.3 4 .2-3.7-1.1-6.5 1.6-10.2z"/></svg>`;
+  // price for an item: fixed, "from", or not set yet
+  const priceHTML = (it, plus) => {
+    if (it.from != null) return `<span class="price"><span class="from">${D.ui[lang].from}</span> <bdi dir="ltr">${D.currency}${esc(it.from)}</bdi></span>`;
+    if (it.price == null) return `<span class="price empty"><bdi dir="ltr">${D.currency} —</bdi></span>`;
+    return `<span class="price"><bdi dir="ltr">${plus ? "+" : ""}${D.currency}${esc(it.price)}</bdi></span>`;
+  };
+  const extrasHTML = (c) => `<div class="extras">${c.extras.map((x) => `<div><span>${esc(x.name[lang])}</span><span class="dots"></span>${priceHTML(x, x.plus)}</div>`).join("")}</div>`;
+  const photoHTML = (it, lazy) => it.img
+    ? `<div class="ph"><img src="images/${it.img}.jpg" alt="${esc(it.name[lang])}"${lazy ? ' loading="lazy"' : ""} width="640" height="640"></div>`
+    : `<div class="ph none">${FLAME}</div>`;
+
+  function render() {
+    const ui = D.ui[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+    document.title = `FUMO — ${ui.menu}`;
+    $("title").textContent = ui.menu;
+
+    document.querySelector(".langs").innerHTML = LANGS.map((l) =>
+      `<button type="button" data-lang="${l}" aria-pressed="${l === lang}" lang="${l}">${D.ui[l].lang}</button>`).join("");
+
+    $("cats").innerHTML = D.categories.map((c) => `<a href="#${c.id}" data-cat="${c.id}">${esc(c.name[lang])}</a>`).join("");
+
+    $("menu").innerHTML = D.categories.map((c) => `
+      <section id="${c.id}">
+        <h2>${esc(c.name[lang])} <span class="n">${c.items.length}</span></h2>
+        ${c.note ? `<p class="note">${esc(c.note[lang])}</p>` : ""}
+        ${c.extras && c.extrasTitle ? `<h3 class="x-title">${esc(c.extrasTitle[lang])}</h3>` : ""}
+        ${c.extras ? extrasHTML(c) : ""}
+        <div class="grid">
+          ${c.items.map((it) => `
+            <button type="button" class="card" data-item="${it.id}">
+              ${photoHTML(it, true)}
+              <div class="meta"><span class="name">${esc(it.name[lang])}</span>${priceHTML(it)}</div>
+            </button>`).join("")}
+        </div>
+      </section>`).join("");
+
+    const info = D.info, rows = [];
+    if (info.address && info.address[lang]) rows.push(esc(info.address[lang]));
+    if (info.hours && info.hours[lang]) rows.push(esc(info.hours[lang]));
+    if (info.phone) rows.push(`<a href="tel:${esc(info.phone)}" dir="ltr">${esc(info.phone)}</a>`);
+    if (info.instagram) rows.push(`<a href="https://instagram.com/${esc(info.instagram)}" dir="ltr">@${esc(info.instagram)}</a>`);
+    $("foot").innerHTML =
+      document.querySelector(".top .wm").outerHTML +
+      (rows.length ? `<div class="info">${rows.map((r) => `<div>${r}</div>`).join("")}</div>` : "") +
+      (info.whatsapp ? `<a class="wa" href="https://wa.me/${esc(info.whatsapp)}">${ui.order}</a>` : "");
+
+    $("d-close").setAttribute("aria-label", ui.close);
+    spy();
+  }
+
+  // highlight the category in view
+  let observer;
+  function spy() {
+    if (observer) observer.disconnect();
+    const links = [...document.querySelectorAll(".cats a")];
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => {
+          const on = a.dataset.cat === e.target.id;
+          a.classList.toggle("active", on);
+          if (on) {
+            const bar = $("cats");
+            const target = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+            bar.scrollTo({ left: target, behavior: "smooth" });
+          }
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section").forEach((s) => observer.observe(s));
+    links[0] && links[0].classList.add("active");
+  }
+
+  document.addEventListener("click", (e) => {
+    const lb = e.target.closest("[data-lang]");
+    if (lb) {
+      lang = lb.dataset.lang;
+      localStorage.setItem("fumo-lang", lang);
+      const u = new URL(location); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
+      render();
+      return;
+    }
+    const card = e.target.closest("[data-item]");
+    if (card) {
+      const it = D.categories.flatMap((c) => c.items).find((i) => i.id === card.dataset.item);
+      const c = D.categories.find((k) => k.items.includes(it));
+      $("d-ph").innerHTML = photoHTML(it, false);
+      $("d-name").textContent = it.name[lang];
+      $("d-price").outerHTML = priceHTML(it).replace('class="price', 'id="d-price" class="price');
+      $("viewer").showModal();
+      return;
+    }
+    if (e.target.id === "d-close" || e.target.id === "viewer") $("viewer").close();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
