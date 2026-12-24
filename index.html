@@ -102,6 +102,15 @@
   .extras .price { margin: 0; align-self: auto; }
   @media (min-width: 700px) { .extras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } .extras div + div { border-top: 0; } .extras div { border-bottom: 1px dashed var(--line); } }
 
+  .sizes { margin: 0 4px 14px; }
+  .sizes summary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: #FCE3D3; color: var(--orange-deep); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+  .sizes summary::-webkit-details-marker { display: none; }
+  .sizes summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .sizes[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+  .sizes .extras { margin: 8px 0 0; padding: 2px 12px; max-width: 420px; display: block; }
+  .sizes .extras div { padding: 5px 0; font-size: 13px; border-bottom: 0; }
+  .sizes .extras div + div { border-top: 1px dashed var(--line); }
+  .sizes .extras .price { font-size: 13px; }
   .x-title { font-size: 17px; font-weight: 800; margin: 0 4px 8px; }
   .ph.none { display: grid; place-items: center; background: #FCE3D3; color: var(--orange); }
   .ph.none svg { width: 34%; height: 34%; fill: currentColor; opacity: .55; }
@@ -189,8 +198,8 @@
       <section id="${c.id}">
         <h2>${esc(c.name[lang])} <span class="n">${c.items.length}</span></h2>
         ${c.note ? `<p class="note">${esc(c.note[lang])}</p>` : ""}
-        ${c.extras && c.extrasTitle ? `<h3 class="x-title">${esc(c.extrasTitle[lang])}</h3>` : ""}
-        ${c.extras ? extrasHTML(c) : ""}
+        ${c.extras && c.extrasTitle ? `<details class="sizes"><summary>${esc(c.extrasTitle[lang])}</summary>${extrasHTML(c)}</details>` : ""}
+        ${c.extras && !c.extrasTitle ? extrasHTML(c) : ""}
         <div class="grid">
           ${c.items.map((it) => `
             <button type="button" class="card" data-item="${it.id}">
